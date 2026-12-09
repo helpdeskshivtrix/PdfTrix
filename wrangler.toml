@@ -1,0 +1,15 @@
+name = "pdftrix"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./www"
+not_found_handling = "single-page-application"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pdftrix-db"
+database_id = "42f1c4cb-7ad1-4099-8ea3-f0a3a60bd3f4"
+
+# Set SUPER_ADMIN_SECRET in Cloudflare Worker Secrets:
+# npx wrangler secret put SUPER_ADMIN_SECRET
