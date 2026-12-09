@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>PdfTrix</title>
-<meta name="description" content="PdfTrix: private, offline-first PDF studio that runs entirely in your browser.">
+<title>Pdf Trix</title>
+<meta name="description" content="Pdf Trix: private, offline-first PDF studio that runs entirely in your browser.">
 <meta name="theme-color" content="#f4f5f9">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="PdfTrix">
+<meta name="apple-mobile-web-app-title" content="Pdf Trix">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
 <link rel="icon" type="image/x-icon" href="./icons/app.ico">
@@ -23,13 +23,14 @@
   --ink:#1e293b;
   --mut:#475569;
   --dark:#1e2430;
-  --dark2:#2b3344;
+  --dark2:#2c3548;
   --blue:#2563eb;
   --blue2:#1d4ed8;
   --purple:#5b46e8;
   --purple2:#4834d4;
   --orange:#ea580c;
   --cyan:#2563eb;
+  --grad:linear-gradient(135deg,#5b46e8,#2563eb);
   --ok:#15803d;
   --warn:#b45309;
   --bad:#b91c1c;
@@ -57,7 +58,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--purple);outline-offset:2px}
 
-/* Sticky Top Header matching reference screenshot */
+/* Sticky Top Header */
 .top{
   position:sticky;
   top:0;
@@ -103,22 +104,13 @@ button{cursor:pointer}
   object-fit:contain;
   background:#fff;
 }
-.brand-mark.no-img img{display:none}
+.brand b{color:var(--purple)}
 .grow{flex:1}
-
-.net{
-  font-size:12px;
-  font-weight:600;
-  color:var(--mut);
-  display:flex;
-  gap:6px;
-  align-items:center;
-  white-space:nowrap;
-}
+.net{font-size:12px;font-weight:600;color:var(--mut);display:flex;gap:6px;align-items:center;white-space:nowrap}
 .net i{width:7px;height:7px;border-radius:50%;background:#16a34a}
 .net.off i{background:var(--orange)}
 
-/* Floating / Sticky Bottom Navigation Bar (wraps/grids on mobile, zero left-swipe) */
+/* Floating / Sticky Bottom Dock (No awkward mobile left-swipe) */
 .tabs{
   order:2;
   position:sticky;
@@ -130,9 +122,10 @@ button{cursor:pointer}
   align-items:center;
   gap:6px;
   padding:8px 14px calc(8px + env(safe-area-inset-bottom));
-  background:rgba(255,255,255,.96);
+  background:rgba(255,255,255,.97);
   backdrop-filter:blur(12px);
   border-top:1px solid var(--line);
+  box-shadow:0 -4px 18px rgba(15,23,42,.05);
 }
 .tabs button{
   display:inline-flex;
@@ -158,11 +151,11 @@ body.mini .tabs .mini-only{display:inline-flex}
 body.mini .tabs .full-only{display:none}
 
 main{order:1;flex:1;min-height:0;position:relative}
-.panel{display:none;height:100%;overflow:auto;padding:18px 20px 28px}
+.panel{display:none;height:100%;overflow:auto;padding:18px 20px 32px}
 .panel.on{display:block}
 .wrap{max-width:1160px;margin:0 auto;display:grid;gap:16px}
 
-/* Hero Card */
+/* Hero Section */
 .hero{
   display:grid;
   grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
@@ -174,12 +167,7 @@ main{order:1;flex:1;min-height:0;position:relative}
   box-shadow:var(--shadow);
   align-items:stretch;
 }
-.hero h1{
-  font-size:clamp(26px,3.4vw,38px);
-  font-weight:800;
-  letter-spacing:-0.025em;
-  color:#0f172a;
-}
+.hero h1{font-size:clamp(26px,3.4vw,38px);font-weight:800;letter-spacing:-0.025em;color:#0f172a}
 .hero h1 b{color:#0f172a}
 .drop{
   display:grid;
@@ -190,26 +178,15 @@ main{order:1;flex:1;min-height:0;position:relative}
   text-align:center;
   color:var(--mut);
   padding:18px;
-  background:rgba(255,255,255,.75);
+  background:rgba(255,255,255,.8);
 }
 
-/* 4 Stat Cards (Document, Pages, Size, Pending marks) */
+/* 4 Stat Cards + High-Contrast Page Number Badge */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.stat{
-  padding:15px 18px;
-  border-radius:14px;
-  border:1px solid var(--line);
-  background:#fff;
-  box-shadow:var(--shadow);
-}
+.stat{padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow)}
 .stat small{display:block;color:var(--mut);font-size:12px;font-weight:600;margin-bottom:4px}
 .stat b{font-size:17px;font-weight:800;color:#0f172a;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-
-/* High-contrast dark-slate + orange badge for Pages so page numbers stand out clearly */
-.stat.pages-stat{
-  background:var(--dark);
-  border-color:var(--dark2);
-}
+.stat.pages-stat{background:var(--dark);border-color:var(--dark2)}
 .stat.pages-stat small{color:#cbd5e1}
 .stat.pages-stat b{
   display:inline-block;
@@ -223,16 +200,7 @@ main{order:1;flex:1;min-height:0;position:relative}
 
 /* 3-Column Feature Cards */
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{
-  background:#fff;
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:18px;
-  box-shadow:var(--shadow);
-  display:grid;
-  gap:12px;
-  align-content:start;
-}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow);display:grid;gap:12px;align-content:start}
 .mod{
   text-align:left;
   border:1px solid var(--line);
@@ -259,21 +227,7 @@ main{order:1;flex:1;min-height:0;position:relative}
 }
 .mod h3{font-size:16px;font-weight:800;color:#0f172a}
 
-.btn{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  gap:6px;
-  min-height:38px;
-  padding:0 16px;
-  border-radius:10px;
-  border:1px solid var(--line);
-  background:#fff;
-  color:#1e293b;
-  font-weight:700;
-  font-size:14px;
-  white-space:nowrap;
-}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#1e293b;font-weight:700;font-size:14px;white-space:nowrap}
 .btn:hover:not(:disabled){background:#f8fafc;border-color:#cbd5e1}
 .btn.pri{background:var(--purple);border-color:var(--purple);color:#fff}
 .btn.pri:hover:not(:disabled){background:var(--purple2)}
@@ -405,10 +359,8 @@ body.dark .mod>span{background:#263044;color:#a5b4fc}
 body.dark .tabs button[aria-selected=true]{background:#2e2a54;color:#c4b5fd;border-color:#4c4488}
 body.dark .btn.pri{background:#6d5dfc;border-color:#6d5dfc;color:#fff}
 
-/* Responsive & Mobile: clean wrapping grid tabs so there is no left-swipe menu */
-@media(max-width:960px){
-  .cols{grid-template-columns:repeat(2,1fr)}
-}
+/* Responsive & Mobile: clean grid tabs with zero sideways swipe menu */
+@media(max-width:960px){.cols{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:900px){
   .stats{grid-template-columns:repeat(2,1fr)}
   .hero{grid-template-columns:1fr;padding:20px}
@@ -450,13 +402,12 @@ body.dark .btn.pri{background:#6d5dfc;border-color:#6d5dfc;color:#fff}
 }
 @media print{.top,.tabs{display:none}}
 
-/* Boot overlay */
+/* Boot screen */
 #boot{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:24px;text-align:center;background:rgba(15,23,42,.95);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:opacity .6s ease,visibility .6s;cursor:pointer}
 #boot.out{opacity:0;visibility:hidden}
 #boot .lg{position:relative;width:min(52vw,240px);aspect-ratio:1;display:grid;place-items:center}
 #boot .boot-badge{width:76%;height:76%;border-radius:24px;background:linear-gradient(135deg,var(--purple),var(--orange));display:grid;place-items:center;color:#fff;font-size:44px;font-weight:900;position:relative;overflow:hidden;box-shadow:0 0 28px rgba(91,70,232,.55)}
 #boot .boot-badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#1e2430}
-#boot .boot-badge.no-img img{display:none}
 #boot .ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #boot .ring circle{fill:none;stroke-linecap:round;transform-origin:50% 50%}
 #boot .r1{stroke:#60a5fa;stroke-width:2;stroke-dasharray:60 240;animation:bSpin 2.2s linear infinite;opacity:.9}
@@ -471,11 +422,11 @@ body.dark .btn.pri{background:#6d5dfc;border-color:#6d5dfc;color:#fff}
 </style>
 </head>
 <body>
-<div id="boot" role="presentation" aria-label="PdfTrix is starting">
+<div id="boot" role="presentation" aria-label="Pdf Trix is starting">
   <div class="lg">
     <svg class="ring" viewBox="0 0 100 100" aria-hidden="true"><circle class="r1" cx="50" cy="50" r="48"/><circle class="r2" cx="50" cy="50" r="44"/><circle class="r3" cx="50" cy="50" r="49.5"/></svg>
-    <div class="boot-badge" id="bootBadge">
-      <img src="./icons/icon-512.png" alt="Pdf Trix" onerror="this.parentElement.classList.add('no-img')">
+    <div class="boot-badge">
+      <img src="./icons/icon-512.png" alt="Pdf Trix" onerror="this.style.display='none'">
       <span>PT</span>
     </div>
   </div>
@@ -491,11 +442,11 @@ window.addEventListener('load',function(){setTimeout(hide,Math.max(250,2400-(Dat
 
 <header class="top">
   <div class="brand">
-    <div class="brand-mark" id="brandMark">
-      <img src="./icons/icon-192.png" alt="Pdf Trix logo" onerror="this.parentElement.classList.add('no-img')">
+    <div class="brand-mark">
+      <img src="./icons/icon-192.png" alt="Pdf Trix logo" onerror="this.style.display='none'">
       <span>PT</span>
     </div>
-    <div>Pdf Trix</div>
+    <div>Pdf <b>Trix</b></div>
   </div>
   <span class="grow"></span>
   <span class="net" id="net"><i></i><span>Online</span></span>
@@ -528,7 +479,7 @@ window.addEventListener('load',function(){setTimeout(hide,Math.max(250,2400-(Dat
     </div>
     <div class="stats">
       <div class="stat"><small>Document</small><b id="dName">None</b></div>
-      <div class="stat pages-stat"><small>Pages</small><b id="dPages">0 / 0</b></div>
+      <div class="stat pages-stat"><small>Pages</small><b id="dPages">—</b></div>
       <div class="stat"><small>Size</small><b id="dSize">—</b></div>
       <div class="stat"><small>Pending marks</small><b id="dPend">0</b></div>
     </div>
