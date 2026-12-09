@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>PdfTrix</title>
 <meta name="description" content="PdfTrix: private, offline-first PDF studio that runs entirely in your browser.">
-<meta name="theme-color" content="#040a1c">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="PdfTrix">
@@ -14,10 +14,10 @@
 <link rel="icon" type="image/x-icon" href="./icons/app.ico">
 <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
 <style>
-:root{--bg:#040a1c;--card:rgba(9,28,70,.62);--line:rgba(60,150,255,.28);--ink:#eaf3ff;--mut:#8fb2dc;--blue:#1f78ff;--cyan:#2fd6ff;--purple:#f5a524;--grad:linear-gradient(135deg,#1260ff,#18c0ff);--ok:#4fd69c;--warn:#ffb938;--bad:#ff7a8a;--r:14px;color-scheme:dark}
+:root{--bg:#f7f8fc;--card:#ffffff;--line:#e5e7ef;--ink:#202124;--mut:#687080;--blue:#4285f4;--cyan:#6750d8;--purple:#6750d8;--grad:linear-gradient(135deg,#6750d8,#4285f4);--ok:#18865b;--warn:#b7791f;--bad:#c53b4b;--r:14px;color-scheme:light}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);background:radial-gradient(900px 520px at 88% -10%,rgba(24,192,255,.26),transparent 60%),radial-gradient(760px 520px at -10% 110%,rgba(18,96,255,.34),transparent 60%),var(--bg)}
+body{display:flex;flex-direction:column;height:100dvh;overflow:hidden;color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;-webkit-text-size-adjust:100%;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);background:var(--bg)}
 [hidden]{display:none!important}
 h1,h2,h3{margin:0;line-height:1.2}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -215,6 +215,46 @@ body.fs #toasts{bottom:calc(14px + env(safe-area-inset-bottom))}
  .tabs{padding-top:3px;padding-bottom:calc(3px + env(safe-area-inset-bottom))}
  .tabs button{padding:4px 10px}.tabs button span{font-size:15px}
 }
+
+/* PdfTrix refreshed design system — light-first, Google-inspired */
+:root{--shadow:0 2px 10px rgba(28,35,60,.06);--surface:#fff;--surface2:#f1f2f8;--accent:#6750d8;--accent2:#4285f4;--yellow:#fbbc04}
+body{background:var(--bg);color:var(--ink)}
+.top{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(16px);padding:10px 20px;min-height:62px}
+.brand{font-size:20px;letter-spacing:-.5px}.brand img{filter:none}.brand b{color:var(--accent)}
+.tabs{background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;gap:6px}
+.tabs button{color:#626879;border-radius:9px;padding:9px 15px;font-size:13px}
+.tabs button[aria-selected=true]{background:#eeeaff;color:#503bb8;box-shadow:none}
+.panel{padding:clamp(16px,2.5vw,32px)}
+.wrap{max-width:1240px;gap:22px}
+.card,.stat,.mod,.acc,.tools,.thumbs,.stage{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.card{border-radius:16px}.hero{background:linear-gradient(110deg,#fff 0%,#f5f2ff 100%);border:1px solid #e8e1ff;padding:clamp(22px,4vw,42px)}
+.hero h1{font-size:clamp(26px,3.4vw,40px);letter-spacing:-1.2px;color:#202124}.hero h1 b{color:var(--accent)}
+.note,.mut,.net{color:var(--mut)}
+.stat{border-radius:12px;padding:15px}.stat b{color:#202124}
+.mod{border-radius:14px;text-align:left;padding:20px;transition:transform .16s,border-color .16s,box-shadow .16s}
+.mod:hover{transform:translateY(-2px);border-color:#c9bfff;box-shadow:0 8px 24px rgba(76,58,160,.10)}
+.mod>span{display:inline-flex;width:38px;height:38px;align-items:center;justify-content:center;border-radius:11px;background:#eeeaff;color:#5b46c4;font-size:20px;margin-bottom:12px}
+.btn{border:1px solid #dfe2eb;background:#fff;color:#303544;border-radius:9px;font-weight:650;box-shadow:none}
+.btn:hover{background:#f5f4fb;border-color:#c8c1ed}.btn.pri{background:#6750d8;border-color:#6750d8;color:#fff}.btn.pri:hover{background:#5942c7}.btn.bad{color:#b42332}
+.ib{background:#fff;border:1px solid var(--line);color:#4b5262;border-radius:8px}
+input,select,textarea{background:#fff;color:#202124;border:1px solid #dfe2eb;border-radius:8px}
+.drop{background:#fafaff;border:1.5px dashed #c9c0ef;border-radius:14px;color:#4c456b}
+.acc{border-radius:10px;box-shadow:none}.acc summary{color:#303544}.tools{border-color:var(--line)}
+#busy{background:#fff;color:#202124;border:1px solid var(--line);box-shadow:var(--shadow)}
+#toasts>div{box-shadow:var(--shadow)}
+:focus-visible{outline:2px solid #6750d8;outline-offset:2px}
+body.dark{--bg:#171821;--card:#222430;--surface:#222430;--surface2:#2b2e3d;--line:#383b4c;--ink:#f2f3f8;--mut:#a8adbd;--shadow:0 3px 16px rgba(0,0,0,.18);color-scheme:dark}
+body.dark .top,body.dark .tabs{background:#1d1f2a;border-color:var(--line)}
+body.dark .hero{background:linear-gradient(110deg,#252433,#29243e);border-color:#484064}
+body.dark .hero h1,body.dark .stat b,body.dark .mod h3,body.dark .acc summary{color:#f2f3f8}
+body.dark .card,body.dark .stat,body.dark .mod,body.dark .acc,body.dark .tools,body.dark .thumbs,body.dark .stage,body.dark .btn,body.dark .ib,body.dark input,body.dark select,body.dark textarea{background:#222430;color:#edf0f8;border-color:#383b4c}
+body.dark .tabs button[aria-selected=true]{background:#393052;color:#d7ceff}
+body.dark .drop{background:#252536;border-color:#655a91;color:#d9d3f1}
+body.dark .mod>span{background:#393052;color:#d7ceff}
+body.dark .btn.pri{background:#806bea;border-color:#806bea;color:#fff}
+body.dark .hero p,body.dark .note,body.dark .mut{color:#a8adbd}
+@media(max-width:700px){.top{padding:8px 12px}.tabs{padding:6px 8px}.tabs button{padding:8px 11px;font-size:12px}.hero{gap:18px}.hero h1{font-size:27px}}
+
 </style>
 </head>
 <body>
@@ -224,7 +264,7 @@ body.fs #toasts{bottom:calc(14px + env(safe-area-inset-bottom))}
     <img src="./icons/icon-512.png" alt="PdfTrix">
   </div>
   <div class="bt"><i></i></div>
-  <div class="cap">Good things start with giving.<br>I’ve done my part — now it’s time to support the author.<br>All <a href="https://helpdeskshivtrix.github.io/HomePage" target="_blank" rel="noopener">credit</a> goes to Solitude and perseverance</div>
+  <div class="cap">A focused workspace for your documents.</div>
 </div>
 <script>(function(){var b=document.getElementById('boot'),t0=Date.now(),done=false;function hide(){if(done)return;done=true;b.classList.add('out');setTimeout(function(){b.remove()},800)}
 b.addEventListener('click',function(e){if(e.target.closest('a'))return;hide()});
@@ -237,13 +277,14 @@ window.addEventListener('load',function(){setTimeout(hide,Math.max(300,3200-(Dat
   <div class="brand"><img src="./icons/icon-192.png" alt="PdfTrix logo">Pdf<b>Trix</b></div>
   <span class="grow"></span>
   <span class="net" id="net"><i></i><span>Online</span></span>
+  <button class="btn sm" id="themeToggle" type="button" aria-label="Switch to dark mode" title="Switch theme">☾</button>
   <button class="btn sm" id="installBtn" hidden>Install</button>
   <button class="btn sm pri" id="openBtn">⬆ Upload</button>
 </header>
 
 <nav class="tabs" id="tabs" aria-label="Sections" role="tablist">
-  <button role="tab" data-tab="dash" aria-selected="true"><span>🏠</span>Dashboard</button>
-  <button role="tab" data-tab="compress" aria-selected="false"><span>🗜️</span>Compress</button>
+  <button role="tab" data-tab="dash" aria-selected="true"><span>🏠</span>Home</button>
+  <button role="tab" data-tab="compress" aria-selected="false"><span>🗜️</span>PDF Compress</button>
   <button role="tab" data-tab="edit" class="mini-only" aria-selected="false"><span>🧰</span>Tools</button>
   <button role="tab" data-tab="edit" class="full-only" aria-selected="false"><span>✏️</span>Editor</button>
   <button role="tab" data-tab="convert" class="full-only" aria-selected="false"><span>🔄</span>Convert</button>
@@ -257,8 +298,8 @@ window.addEventListener('load',function(){setTimeout(hide,Math.max(300,3200-(Dat
   <section class="panel on" id="tab-dash"><div class="wrap">
     <div class="hero card">
       <div style="display:grid;gap:12px;align-content:center">
-        <h1>Your PDF studio. <b>Private</b> and offline-ready.</h1>
-        <p class="note" style="font-size:15px">Edit pages, mark up, OCR, redact, encrypt, compare, build forms, sign and batch-process. Everything runs inside this browser, nothing is uploaded.</p>
+        <h1>Your documents. <b>One workspace.</b></h1>
+        <p class="note" style="font-size:15px">Work with PDFs in a clean, private workspace. Organise pages, annotate, convert, run OCR, protect files and prepare documents for sharing.</p>
         <div class="row"><button class="btn pri" id="dashOpen">Open a file</button><button class="btn" id="dashNew">Blank PDF</button></div>
       </div>
       <div class="drop"><div><div style="font-size:30px">📄</div>Drop a PDF, image or text file anywhere<br><small>PDF · JPG · PNG · WebP · TXT · MD · HTML</small></div></div>
@@ -475,6 +516,16 @@ window.addEventListener('load',function(){setTimeout(hide,Math.max(300,3200-(Dat
 </div></dialog>
 <div id="toasts" role="status" aria-live="polite"></div>
 
+
+<script>
+(function(){
+ const key='pdftix_theme_v2';
+ const btn=document.getElementById('themeToggle');
+ function apply(mode){document.body.classList.toggle('dark',mode==='dark');if(btn){btn.textContent=mode==='dark'?'☀':'☾';btn.setAttribute('aria-label',mode==='dark'?'Switch to light mode':'Switch to dark mode');btn.title=mode==='dark'?'Switch to light mode':'Switch to dark mode';}const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=mode==='dark'?'#171821':'#ffffff';}
+ let saved='light';try{saved=localStorage.getItem(key)||'light'}catch(e){}apply(saved);
+ if(btn)btn.addEventListener('click',()=>{const next=document.body.classList.contains('dark')?'light':'dark';apply(next);try{localStorage.setItem(key,next)}catch(e){}});
+})();
+</script>
 <script src="./libs/jszip.min.js"></script>
 <script src="./libs/pdf-lib-enc.min.js"></script>
 <script>window.PDFLibEnc=window.PDFLib;window.PDFLib=undefined;</script>
@@ -483,5 +534,6 @@ window.addEventListener('load',function(){setTimeout(hide,Math.max(300,3200-(Dat
 <script src="./libs/tesseract/tesseract.min.js"></script>
 <script src="./libs/mammoth.browser.min.js"></script>
 <script src="./app.js"></script>
+<script src="./auth.js"></script>
 </body>
 </html>

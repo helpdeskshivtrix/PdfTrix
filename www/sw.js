@@ -1,8 +1,8 @@
 /* PdfTrix service worker: precache everything for full offline use */
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = 'shivtrix-pdfpro-' + VERSION;
 const CORE = [
-  './', './index.html', './app.js', './manifest.json',
+  './', './index.html', './app.js', './auth.js', './superadmin.html', './manifest.json',
   './icon-192.png', './icon-512.png',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-192.png', './icons/maskable-512.png',
   './icons/apple-touch-icon.png', './icons/favicon-32.png', './icons/app.ico',
