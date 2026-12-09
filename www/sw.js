@@ -1,5 +1,5 @@
 /* PdfTrix service worker: precache everything for full offline use */
-const VERSION = 'v6';
+const VERSION = 'v8';
 const CACHE = 'shivtrix-pdfpro-' + VERSION;
 const CORE = [
   './', './index.html', './app.js', './auth.js', './superadmin.html', './manifest.json',
